@@ -1,0 +1,41 @@
+# === CORE API ===
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pydantic-settings
+
+# === DATABASE ===
+tortoise-orm
+asyncpg
+aerich
+
+# === DATA ANALYSIS ===
+pandas
+numpy
+scikit-learn
+scipy
+
+# === NLP ===
+spacy
+nltk
+
+# === FILE PROCESSING ===
+python-multipart
+pdfplumber
+python-docx
+
+# === BACKGROUND TASKS (simple) ===
+celery
+redis
+
+# === SECURITY ===
+passlib[bcrypt]
+python-jose
+
+# === UTILS ===
+loguru
+
+# === TESTING ===
+pytest
+httpx
