@@ -19,11 +19,13 @@ scipy
 # === NLP ===
 spacy
 nltk
+sumy
 
 # === FILE PROCESSING ===
 python-multipart
 pdfplumber
 python-docx
+openpyxl
 
 # === BACKGROUND TASKS (simple) ===
 celery

@@ -1,11 +1,12 @@
+from app.api.routes import documents, auth
 from fastapi import FastAPI
 from tortoise.contrib.fastapi import register_tortoise
-import uvicorn
+from app.core.database import TORTOISE_ORM
 
 app = FastAPI(
 	title="Infera",
 	description="A simple API for document analysis",
-	version="0.1.0",
+	version="0.1.3",
 	terms_of_service="https://github.com/JordanNdjock/infera-project",
 	contact={
 		"name": "Jordan Ndjock",
@@ -13,10 +14,13 @@ app = FastAPI(
 		"email": "clothairegastalia@gmail.com",
 	},
 )
+app.include_router(auth.router)
+app.include_router(documents.router)
+
 
 register_tortoise(
-	app, db_url="postgres://postgres:postgres@localhost:5432/infera_db",
-	modules={"models": ["app.models"]}, 
-	generate_schemas=True, 
-	add_exception_handlers=True
+    app,
+    config=TORTOISE_ORM,
+    generate_schemas=True,
+    add_exception_handlers=True
 )
